@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My First Site</title>
+</head>
+<body>
+<h1>My Website</h1>
+<div id="content"></div>
+<script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTzz5rKTpdWFmjW6UQczWpLoQ2NHHbdsLFeBu-UtmFy5nEyRCtQuUey-CU_6Gu_oFH8SSIdx20afAIF/pubhtml";
+fetch(sheetURL)
+.then(res => res.text())
+.then(data => {
+const rows = data.split("\n").slice(1);
+let html = "";
+rows.forEach(row => {
+const cols = row.split(",");
+html += `<h2>${cols[0]}</h2><p>${cols[1]}</p>`;
+});
+document.getElementById("content").innerHTML = html;
+});
+</script>
+2</body>
+</html>
